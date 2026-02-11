@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantilla}">
+
+<head>
+  <title>Inicio</title>
+</head>
+
+<body>
+<div layout:fragment="contenidopaginas">
+
+  <div class="row g-3">
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="mb-1">Bienvenido 👋</h3>
+          <p class="text-muted mb-0">
+            Este proyecto consume la API de <b>DulceFac</b> usando <b>WebClient</b> y muestra los módulos con Thymeleaf.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjetas rápidas -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-user-group fa-lg"></i>
+            <div>
+              <div class="fw-semibold">Clientes</div>
+              <small class="text-muted">CRUD consumidor</small>
+            </div>
+          </div>
+          <a class="btn btn-dark btn-sm mt-3" th:href="@{/cliente}">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-box-open fa-lg"></i>
+            <div>
+              <div class="fw-semibold">Productos</div>
+              <small class="text-muted">CRUD consumidor</small>
+            </div>
+          </div>
+          <a class="btn btn-dark btn-sm mt-3" th:href="@{/producto}">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-file-invoice fa-lg"></i>
+            <div>
+              <div class="fw-semibold">Pedidos</div>
+              <small class="text-muted">Con detalles</small>
+            </div>
+          </div>
+          <a class="btn btn-dark btn-sm mt-3" th:href="@{/pedido}">Ir</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

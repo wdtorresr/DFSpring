@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantilla}">
+<head>
+  <title>Nuevo Cliente</title>
+</head>
+
+<body>
+<div layout:fragment="contenidopaginas">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="m-0">Nuevo Cliente</h3>
+    <a class="btn btn-outline-secondary" th:href="@{/cliente}">
+      <i class="fa-solid fa-arrow-left me-2"></i> Volver
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <form th:action="@{/cliente/guardar}" method="post">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Nombres</label>
+            <input class="form-control" name="nombres" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Apellidos</label>
+            <input class="form-control" name="apellidos" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Identificación</label>
+            <input class="form-control" name="identificacion" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Teléfono</label>
+            <input class="form-control" name="telefono" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Correo</label>
+            <input type="email" class="form-control" name="correo" required>
+          </div>
+
+          <div class="col-md-8">
+            <label class="form-label">Dirección</label>
+            <input class="form-control" name="direccion" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Categoría</label>
+            <input class="form-control" name="categoria">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Latitud</label>
+            <input class="form-control" name="latitud" value="0">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Longitud</label>
+            <input class="form-control" name="longitud" value="0">
+          </div>
+
+        </div>
+
+        <button class="btn btn-success mt-3" type="submit">
+          <i class="fa-solid fa-save me-2"></i> Guardar
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
