@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantilla}">
+
+<head>
+    <title>Nuevo Pedido</title>
+</head>
+
+<body>
+<div layout:fragment="contenidopaginas">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="mb-0">Nuevo Pedido</h3>
+            <small class="text-muted">Registrar un pedido</small>
+        </div>
+        <a class="btn btn-outline-secondary" th:href="@{/pedido}">
+            Volver
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form th:action="@{/pedido/guardar}"
+                  th:object="${pedido}"
+                  method="post"
+                  class="row g-3">
+
+                <!-- SELECT CLIENTE (NO ID MANUAL) -->
+				<div class="col-md-6">
+				    <label class="form-label">Cliente</label>
+
+				    <select class="form-select"
+				            th:field="*{idCliente}"
+				            required>
+
+				        <option value="">-- Seleccione --</option>
+
+				        <option th:each="c : ${clientes}"
+				                th:value="${c.idCliente}"
+				                th:text="${c.nombres + ' ' + c.apellidos}">
+				        </option>
+
+				    </select>
+				</div>
+
+				
+
+               
+
+                <div class="col-md-4">
+                    <label class="form-label">Estado</label>
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{estado}"
+                           placeholder="PENDIENTE"
+                           required>
+                </div>
+
+                <!-- TOTAL INICIAL EN 0 -->
+                <input type="hidden" th:field="*{total}" value="0"/>
+
+                <div class="col-12">
+                    <button class="btn btn-primary" type="submit">
+                        Guardar Pedido
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

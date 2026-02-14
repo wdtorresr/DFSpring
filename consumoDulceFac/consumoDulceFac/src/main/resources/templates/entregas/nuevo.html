@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantilla}">
+
+<head>
+  <title>Nueva Entrega</title>
+</head>
+
+<body>
+<div layout:fragment="contenidopaginas">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h3 class="mb-0">Nueva Entrega</h3>
+      <small class="text-muted">Registrar una entrega</small>
+    </div>
+
+    <a class="btn btn-outline-secondary" th:href="@{/entrega}">
+      <i class="fa-solid fa-arrow-left me-1"></i> Volver
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <form th:action="@{/entrega/guardar}" th:object="${entrega}" method="post" class="row g-3">
+
+        <div class="col-md-4">
+          <label class="form-label">Ruta</label>
+          <select class="form-select" th:field="*{idRuta}" required>
+            <option value="">-- Seleccione --</option>
+            <option th:each="r : ${rutas}"
+                    th:value="${r.idRuta}"
+                    th:text="${r.nombreZona + ' (#' + r.idRuta + ')'}">
+            </option>
+          </select>
+          <div class="text-danger small" th:if="${#fields.hasErrors('idRuta')}" th:errors="*{idRuta}"></div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Pedido</label>
+          <select class="form-select" th:field="*{idPedido}" required>
+            <option value="">-- Seleccione --</option>
+            <option th:each="p : ${pedidos}"
+                    th:value="${p.idPedido}"
+                    th:text="${'Pedido #' + p.idPedido + ' | Cliente: ' + p.idCliente}">
+            </option>
+          </select>
+          <div class="text-danger small" th:if="${#fields.hasErrors('idPedido')}" th:errors="*{idPedido}"></div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Fecha y hora de entrega</label>
+          <input type="datetime-local"
+                 class="form-control"
+                 th:field="*{horaEntrega}"
+                 required>
+          <div class="text-danger small" th:if="${#fields.hasErrors('horaEntrega')}" th:errors="*{horaEntrega}"></div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Observaciones</label>
+          <textarea class="form-control" th:field="*{observaciones}" rows="3"></textarea>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Evidencia (URL o ruta)</label>
+          <input type="text" class="form-control" th:field="*{evidencia}">
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary" type="submit">
+            <i class="fa-solid fa-floppy-disk me-1"></i> Guardar
+          </button>
+          <a class="btn btn-outline-secondary" th:href="@{/entrega}">Cancelar</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

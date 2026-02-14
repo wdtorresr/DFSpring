@@ -7,6 +7,7 @@ public class RutaResponseDTO {
     public String vehiculo;
     public String conductor;
     public String estado;
+    
 	public int getIdRuta() {
 		return idRuta;
 	}

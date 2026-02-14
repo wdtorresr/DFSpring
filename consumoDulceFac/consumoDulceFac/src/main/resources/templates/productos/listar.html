@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantilla}">
+<head>
+  <title>Productos</title>
+</head>
+
+<body>
+<div layout:fragment="contenidopaginas">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="m-0">Productos</h3>
+    <a class="btn btn-primary btn-sm" th:href="@{/producto/nuevo}">Nuevo</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <table class="table table-bordered table-sm align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Mayorista</th>
+            <th>Minorista</th>
+            <th>Stock</th>
+            <th>Stock Mín.</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr th:each="p : ${listaProductos}">
+            <td th:text="${p.idProducto}">1</td>
+            <td th:text="${p.nombre}">Nombre</td>
+            <td th:text="${p.categoria}">Categoria</td>
+            <td th:text="${p.precioMayorista}">0</td>
+            <td th:text="${p.precioMinorista}">0</td>
+            <td th:text="${p.stock}">0</td>
+            <td th:text="${p.stockMinimo}">0</td>
+            <td th:text="${p.activo ? 'SI' : 'NO'}">SI</td>
+            <td>
+              <a class="btn btn-danger btn-sm"
+                 th:href="@{/producto/eliminar/{id}(id=${p.idProducto})}"
+                 onclick="return confirm('¿Eliminar producto?');">
+                Eliminar
+              </a>
+            </td>
+          </tr>
+
+          <!-- cuando está vacío -->
+          <tr th:if="${listaProductos == null || #lists.isEmpty(listaProductos)}">
+            <td colspan="9" class="text-center text-muted">
+              No hay productos registrados.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

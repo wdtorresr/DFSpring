@@ -1,22 +1,28 @@
 package com.uisrael.consumoDulceFac.modelo.dto.request;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
-import jakarta.validation.constraints.NotBlank;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.Data;
+
 @Data
 public class EntregaRequestDTO {
 
-    @NotBlank
-    public int idEntrega;
-    @NotBlank
-    public int idRuta;
-    @NotBlank
-    public int idPedido;
-    @NotBlank
-    public Date horaEntrega;
-    @NotBlank
-    public String observaciones;
-    @NotBlank
-    public String evidenciaFoto;
+    
+
+    @NotNull @Positive
+    private Integer idRuta;
+
+    @NotNull @Positive
+    private Integer idPedido;
+
+    @NotNull
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
+    private LocalDateTime horaEntrega;
+
+    private String observaciones;
+    private String evidencia;
 }

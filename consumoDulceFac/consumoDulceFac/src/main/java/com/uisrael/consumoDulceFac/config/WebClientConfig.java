@@ -10,6 +10,6 @@ public class WebClientConfig {
     @Bean
     WebClient webClient(WebClient.Builder builder) {
         // 🔥 Cambia el puerto/host si tu API corre en otro lado
-        return builder.baseUrl("http://localhost:8082/api").build();
+        return builder.baseUrl("http://localhost:8080/api").build();
     }
 }

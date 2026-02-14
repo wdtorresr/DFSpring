@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantilla}">
+
+<head>
+  <title>Pedidos</title>
+</head>
+
+<body>
+<div layout:fragment="contenidopaginas">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h3 class="mb-0">Pedidos</h3>
+      <small class="text-muted">Listado de pedidos</small>
+    </div>
+
+    <a class="btn btn-primary" th:href="@{/pedido/nuevo}">
+      <i class="fa-solid fa-circle-plus me-1"></i> Nuevo Pedido
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th class="text-end">Total</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <tr th:if="${listaPedidos == null || #lists.isEmpty(listaPedidos)}">
+            <td colspan="6" class="text-center text-muted py-4">No hay pedidos registrados.</td>
+          </tr>
+
+          <tr th:each="p : ${listaPedidos}">
+            <td th:text="${p.idPedido}"></td>
+            <td th:text="${p.idCliente}"></td>
+            <td th:text="${p.fechaPedido != null ? #dates.format(p.fechaPedido,'yyyy-MM-dd') : '-'}"></td>
+            <td><span class="badge bg-secondary" th:text="${p.estado}"></span></td>
+            <td class="text-end" th:text="${#numbers.formatDecimal(p.total,1,2)}"></td>
+
+            <td class="text-end">
+              <div class="btn-group" role="group">
+
+                
+				
+				<a class="btn btn-sm btn-outline-primary"
+				   th:href="@{/detalle-pedido/nuevo(pedidoId=${p.idPedido})}">
+				   <i class="fa-solid fa-cart-plus me-1"></i> Agregar Detalle
+				</a>
+
+
+                <a class="btn btn-sm btn-outline-danger"
+                   th:href="@{/pedido/eliminar/{id}(id=${p.idPedido})}"
+                   onclick="return confirm('¿Eliminar este pedido?');">
+                  <i class="fa-solid fa-trash me-1"></i> Eliminar
+                </a>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
